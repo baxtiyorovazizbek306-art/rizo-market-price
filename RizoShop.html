@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Rizo SERVICE · Premium Narxlar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: #0b0e14;
+      background-image: radial-gradient(circle at 15% 10%, rgba(0, 160, 255, 0.12) 0%, transparent 35%),
+                      radial-gradient(circle at 85% 90%, rgba(180, 0, 255, 0.1) 0%, transparent 40%);
+      font-family: 'Space Grotesk', sans-serif;
+      color: #f0f5ff;
+      padding: 20px 16px 40px;
+      min-height: 100vh;
+    }
+    .container { max-width: 1400px; margin: 0 auto; }
+    .hero {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      margin-bottom: 28px; padding: 18px 26px; border-radius: 50px;
+      background: rgba(8, 18, 30, 0.55); backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(0, 200, 255, 0.25);
+      box-shadow: 0 18px 30px -10px #000000b0;
+    }
+    .logo-area { display: flex; align-items: center; gap: 14px; }
+    .logo-icon {
+      background: linear-gradient(145deg, #00c6ff, #0072ff); width: 54px; height: 54px;
+      border-radius: 18px; display: flex; align-items: center; justify-content: center;
+      font-size: 30px; box-shadow: 0 10px 22px #0072ff60, 0 0 20px #00c6ff; color: white;
+    }
+    .logo-text {
+      font-weight: 700; font-size: 2.1rem; letter-spacing: -0.6px;
+      background: linear-gradient(135deg, #ffffff, #c0e0ff); -webkit-background-clip: text;
+      background-clip: text; color: transparent; text-shadow: 0 4px 10px #00000030;
+    }
+    .logo-text span {
+      font-weight: 400; font-size: 1.1rem; background: #1a3450b0; padding: 5px 14px;
+      border-radius: 40px; margin-left: 12px; color: #c3dcff; border: 1px solid #3f7db3;
+      backdrop-filter: blur(4px);
+    }
+    .support-btn {
+      background: #11273f; padding: 14px 28px; border-radius: 60px; font-weight: 600;
+      color: white; text-decoration: none; display: flex; align-items: center; gap: 14px;
+      font-size: 1.2rem; border: 1.5px solid #2f95ff; box-shadow: 0 8px 18px #0077ff40;
+      transition: all 0.2s ease;
+    }
+    .support-btn i { color: #6bb5ff; font-size: 1.6rem; }
+    .support-btn:hover {
+      background: #0072ff; border-color: #b0dcff; transform: scale(1.02);
+      box-shadow: 0 0 22px #0080ffdd;
+    }
+    .category-row { display: flex; flex-wrap: wrap; gap: 12px 18px; margin: 24px 0 18px; }
+    .cat-chip {
+      background: rgba(20, 38, 65, 0.7); backdrop-filter: blur(4px); padding: 8px 22px;
+      border-radius: 40px; font-weight: 500; border: 1px solid #2a5580; color: #c7deff;
+      font-size: 0.95rem; cursor: pointer; transition: all 0.2s; text-decoration: none;
+      display: inline-block;
+    }
+    .cat-chip i { margin-right: 8px; color: #4da6ff; }
+    .cat-chip:hover {
+      background: #1e4f80; border-color: #5aa9ff; transform: scale(1.03);
+      box-shadow: 0 4px 12px #0077ff60;
+    }
+    .game-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 26px; margin-top: 20px;
+    }
+    .game-card {
+      border-radius: 38px; padding: 22px 20px 26px; transition: transform 0.25s, box-shadow 0.3s;
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      background: rgba(10, 20, 35, 0.7); border: 1px solid rgba(60, 140, 230, 0.25);
+      box-shadow: 0 20px 30px -10px #000000b0; display: flex; flex-direction: column;
+      scroll-margin-top: 20px;
+    }
+    .game-card:hover {
+      transform: translateY(-6px); border-color: #3d9cff;
+      box-shadow: 0 30px 40px -12px #000000, 0 0 0 1.5px #1e88e5 inset;
+      background: rgba(14, 28, 48, 0.8);
+    }
+    .card-header { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+    .game-icon {
+      width: 64px; height: 64px; background: #0d1a28; border-radius: 22px; display: flex;
+      align-items: center; justify-content: center; font-size: 38px;
+      box-shadow: 0 0 15px currentColor, 0 0 30px currentColor, 0 4px 0 #050a10;
+      border: 1.5px solid rgba(255, 255, 255, 0.3); transition: all 0.2s;
+    }
+    .game-card:hover .game-icon { box-shadow: 0 0 20px currentColor, 0 0 40px currentColor; }
+    .icon-standoff { color: #ff4444; text-shadow: 0 0 10px #ff4444; }
+    .icon-brawl { color: #ffcc00; text-shadow: 0 0 10px #ffcc00; }
+    .icon-freefire { color: #ff6a00; text-shadow: 0 0 10px #ff6a00; }
+    .icon-pubg { color: #ffd700; text-shadow: 0 0 10px #ffd700; }
+    .icon-stars { color: #3ea6ff; text-shadow: 0 0 10px #3ea6ff; }
+    .icon-steam { color: #1a9fff; text-shadow: 0 0 10px #1a9fff; }
+    .icon-premium { color: #c084fc; text-shadow: 0 0 10px #c084fc; }
+    .icon-mlbb { color: #00d4ff; text-shadow: 0 0 10px #00d4ff; }
+    .icon-gifts { color: #ff69b4; text-shadow: 0 0 10px #ff69b4; }
+    .icon-cyber { color: #00ff88; text-shadow: 0 0 10px #00ff88; }
+    .game-title { font-size: 1.7rem; font-weight: 700; letter-spacing: -0.5px; line-height: 1.2; }
+    .game-sub { font-size: 0.85rem; opacity: 0.9; color: #aac8ff; margin-top: 6px; }
+    .price-list { margin: 8px 0 18px; flex: 1; }
+    .price-item {
+      display: flex; justify-content: space-between; align-items: baseline; padding: 9px 4px;
+      border-bottom: 1px dashed #2a4b70; font-weight: 500;
+    }
+    .price-item:last-child { border-bottom: none; }
+    .item-name { color: #d7e7ff; display: flex; align-items: center; gap: 8px; }
+    .item-name i { font-size: 0.85rem; color: #ffd966; }
+    .item-value {
+      font-weight: 700; color: #f5faff; background: #001e3c70; padding: 5px 12px;
+      border-radius: 40px; font-size: 0.95rem; border: 1px solid #3570b2; backdrop-filter: blur(2px);
+    }
+    .note-badge {
+      background: #0f294060; border-radius: 24px; padding: 12px 14px; margin: 14px 0 18px;
+      font-size: 0.88rem; border-left: 4px solid #2a9dff; color: #bedaff;
+      backdrop-filter: blur(4px); line-height: 1.4;
+    }
+    .buy-action { margin-top: auto; }
+    .contact-link {
+      display: flex; align-items: center; justify-content: center; gap: 14px;
+      background: #0d2542; border: 1.8px solid #1e88e5; color: white; padding: 15px 10px;
+      border-radius: 60px; font-weight: 700; font-size: 1.1rem; text-decoration: none;
+      transition: 0.2s; box-shadow: 0 6px 0 #0a1929;
+    }
+    .contact-link i { font-size: 1.4rem; color: #8dc1ff; }
+    .contact-link:hover {
+      background: #1a4a7a; border-color: #8fc4ff; box-shadow: 0 6px 0 #0a1a2a, 0 0 20px #1e88e5;
+    }
+    .premium-tag {
+      display: inline-block; background: #c9a22720; border-radius: 20px; padding: 2px 10px;
+      font-size: 0.75rem; color: #ffd966; border: 1px solid #ffd96660; margin-left: 6px;
+    }
+    .gift-mini-row { display: flex; flex-wrap: wrap; gap: 8px 12px; margin: 12px 0 8px; }
+    .gift-tag {
+      background: #1e3858; padding: 7px 15px; border-radius: 30px; font-size: 0.85rem;
+      border: 1px solid #3a78b9;
+    }
+    .payment-footer {
+      margin-top: 50px; padding: 25px 20px; background: rgba(8, 20, 35, 0.6);
+      backdrop-filter: blur(10px); border-radius: 60px; border: 1px solid #2e5580;
+      display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 30px 50px;
+    }
+    .payment-item { display: flex; align-items: center; gap: 12px; font-size: 1.3rem; font-weight: 600; color: #d0e2ff; }
+    .payment-icon { width: 60px; height: 40px; display: flex; align-items: center; justify-content: center; }
+    .payment-icon svg { width: 100%; height: 100%; filter: drop-shadow(0 2px 4px #00000050); }
+    .store-slogan {
+      text-align: center; margin-top: 20px; font-size: 1.2rem; font-weight: 400;
+      color: #a0c4e8; letter-spacing: 1px; text-transform: uppercase; opacity: 0.8;
+    }
+    .footer-note {
+      text-align: center; margin-top: 30px; opacity: 0.9; font-size: 1rem;
+      background: #0f1e2e60; padding: 16px 20px; border-radius: 60px; backdrop-filter: blur(8px);
+      border: 1px solid #2e6190;
+    }
+    .footer-note a { color: #8fcbff; text-decoration: none; font-weight: 600; }
+    @media (max-width: 600px) {
+      .hero { flex-direction: column; align-items: start; gap: 16px; }
+      .logo-text { font-size: 1.8rem; }
+      .game-title { font-size: 1.5rem; }
+      .payment-footer { gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="hero">
+    <div class="logo-area">
+      <div class="logo-icon"><i class="fas fa-bolt"></i></div>
+      <div class="logo-text">Rizo SERVICE<span>✦ 24/7</span></div>
+    </div>
+    <a href="https://t.me/rizo_service" target="_blank" class="support-btn">
+      <i class="fab fa-telegram-plane"></i> <span>Main Shop · @rizo_service</span> <i class="fas fa-arrow-right"></i>
+    </a>
+  </div>
+  <div class="category-row">
+    <a href="#standoff" class="cat-chip"><i class="fas fa-skull"></i> Standoff 2</a>
+    <a href="#brawl" class="cat-chip"><i class="fas fa-star"></i> Brawl Stars</a>
+    <a href="#freefire" class="cat-chip"><i class="fas fa-fire"></i> Free Fire</a>
+    <a href="#pubg" class="cat-chip"><i class="fas fa-crown"></i> PUBG Prime</a>
+    <a href="#stars" class="cat-chip"><i class="fab fa-telegram"></i> Stars/Premium</a>
+    <a href="#steam" class="cat-chip"><i class="fab fa-steam"></i> Steam</a>
+    <a href="#mlbb" class="cat-chip"><i class="fas fa-dragon"></i> MLBB</a>
+    <a href="#gifts" class="cat-chip"><i class="fas fa-gift"></i> Gifts/NFT</a>
+    <a href="#cyber" class="cat-chip"><i class="fas fa-crosshairs"></i> Cybershoke</a>
+  </div>
+  <div class="game-grid">
+    <!-- Standoff 2 -->
+    <div class="game-card" id="standoff">
+      <div class="card-header"><div class="game-icon icon-standoff"><i class="fas fa-skull"></i></div><div><div class="game-title">Standoff 2</div><div class="game-sub">Gold · ID orqali</div></div></div>
+      <div class="price-list">
+        <div class="price-item"><span class="item-name"><i class="fas fa-coins"></i>100 Gold</span><span class="item-value">25 000 UZS</span></div>
+        <div class="price-item"><span class="item-name"><i class="fas fa-coins"></i>200 Gold</span><span class="item-value">47 000 UZS</span></div>
+        <div class="price-item"><span class="item-name"><i class="fas fa-coins"></i>500 Gold</span><span class="item-value">90 000 UZS</span></div>
+        <div class="price-item"><span class="item-name"><i class="fas fa-coins"></i>1000 Gold</span><span class="item-value">160 000 UZS</span></div>
+        <div class="price-item"><span class="item-name"><i class="fas fa-coins"></i>3000 Gold</span><span class="item-value">355 000 UZS</span></div>
+      </div>
+      <div class="note-badge"><i class="fas fa-clock"></i> ID raqam orqali Gold yuboriladi</div>
+      <div class="buy-action"><a href="https://t.me/rizo_service" target="_blank" class="contact-link"><i class="fab fa-telegram"></i> Sotib olish · Murojaat</a></div>
+    </div>
+    <!-- Brawl Stars -->
+    <div class="game-card" id="brawl">
+      <div class="card-header"><div class="game-icon icon-brawl"><i class="fas fa-gem"></i></div><div><div class="game-title">Brawl Stars</div><div class="game-sub">Gems · User ID</div></div></div>
+      <div class="price-list">
+        <div class="price-item"><span class="item-name">30 Gems</span><span class="item-value">26 000 UZS</span></div>
+        <div class="price-item"><span class="item-name">80 Gems</span><span class="item-value">65 000 UZS</span></div>
+        <div class="price-item"><span class="item-name">170 Gems</span><span class="item-value">115 000 UZS</span></div>
+        <div class="price-item"><span class="item-name">360 Gems</span><span class="item-value">210 000 UZS</span></div>
+        <div class="price-item"><span class="item-name">950 Gems</span><span class="item-value">560 000 UZS</span></div>
+        <div class="price-item"><span class="item-name">2000 Gems</span><span class="item-value">1 170 000 UZS</span></div>
+      </div>
+      <div class="note-badge"><i class="fas fa-hourglass-half"></i> 17 soatdan 2 sutkagacha</div>
+      <div class="buy-action"><a href="https://t.me/rizo_service" target="_blank" class="contact-link"><i class="fab fa-telegram"></i> Buyurtma · @rizo_service</a></div>
+    </div>
+    <!-- Free Fire -->
+    <div class="game-card" id="freefire">
+      <div class="card-header"><div class="game-icon icon-freefire"><i class="fas fa-fire"></i></div><div><div class="game-title">Free Fire</div><div class="game-sub">Diamonds · ID</div></div></div>
+      <div class="price-list">
+        <div class="price-item"><span class="item-name">100 💎</span><span class="item-value">17 000 UZS</span></div>
+        <div class="price-item"><span class="item-name">310 💎</span><span class="item-value">48 000 UZS</span></div>
+        <div class="price-item"><span class="item-name">530 💎</span><span class="item-value">78 000 UZS</span></div>
+        <div class="price-item"><span class="item-name">1080 💎</span><span class="item-value">150 000 UZS</span></div>
+        <div class="price-item"><span class="item-name">2180 💎</span><span class="item-value">260 000 UZS</span></div>
+        <div class="price-item"><span class="item-name">5600 💎</span><span class="item-value">645 000 UZS</span></div>
+        <div class="price-item"><span class="item-name">11500 💎</span><span class="item-value">1 250 000 UZS</span></div>
+      </div>
+      <div class="note-badge">To'plam, propusk va obunalar ham kelishiladi 😍</div>
+      <div class="buy-action"><a href="https://t.me/rizo_service" class="contact-link"><i class="fab fa-telegram"></i> Murojaat qilish</a></div>
+    </div>
+    <!-- PUBG Mobile -->
+    <div class="game-card" id="pubg">
+      <div class="card-header"><div class="game-icon icon-pubg"><i class="fas fa-crown"></i></div><div><div class="game-title">PUBG Mobile</div><div class="game-sub">Prime · Plus (ID)</div></div></div>
+      <div class="price-list">
+        <div class="price-item"><span class="item-name">Prime 1 oy</span><span class="item-value">14 000 UZS</span></div>
+        <div class="price-item"><span class="item-name">Prime 3 oy</span><span class="item-value">40 000 UZS</span></div>
+        <div class="price-item"><span class="item-name">Prime 6 oy</span><span class="item-value">75 000 UZS</span></div>
+        <div class="price-item"><span class="item-name">Prime 12 oy</span><span class="item-value">148 000 UZS</span></div>
+        <div style="margin-top:8px;"><span class="premium-tag">PLUS</span></div>
+        <div class="price-item"><span class="item-name">Plus 1 oy</span><span class="item-value">125 000 UZS</span></div>
+        <div class="price-item"><span class="item-name">Plus 3 oy</span><span class="item-value">355 000 UZS</span></div>
+        <div class="price-item"><span class="item-name">Plus 6 oy</span><span class="item-value">700 000 UZS</span></div>
+        <div class="price-item"><span class="item-name">Plus 12 oy</span><span class="item-value">1 410 000 UZS</span></div>
+      </div>
+      <div class="buy-action"><a href="https://t.me/rizo_service" class="contact-link"><i class="fab fa-telegram"></i> Obuna · @rizo_service</a></div>
+    </div>
+    <!-- Telegram Stars -->
+    <div class="game-card" id="stars">
+      <div class="card-header"><div class="game-icon icon-stars"><i class="fab fa-telegram"></i></div><div><div class="game-title">Telegram Stars</div><div class="game-sub">Username orqali</div></div></div>
+      <div class="price-list">
+        <div class="price-item"><span class="item-name">50 ⭐</span><span class="item-value">12 500 UZS</span></div>
+        <div class="price-item"><span class="item-name">75 ⭐</span><span class="item-value">17 000 UZS</span></div>
+        <div class="price-item"><span class="item-name">100 ⭐</span><span class="item-value">22 500 UZS</span></div>
+        <div class="price-item"><span class="item-name">150 ⭐</span><span class="item-value">33 000 UZS</span></div>
+        <div class="price-item"><span class="item-name">250 ⭐</span><span class="item-value">53 500 UZS</span></div>
+        <div class="price-item"><span class="item-name">350 ⭐</span><span class="item-value">75 500 UZS</span></div>
+        <div class="price-item"><span class="item-name">500 ⭐</span><span class="item-value">110 000 UZS</span></div>
+        <div class="price-item"><span class="item-name">750 ⭐</span><span class="item-value">165 500 UZS</span></div>
+        <div class="price-item"><span class="item-name">1000 ⭐</span><span class="item-value">220 000 UZS</span></div>
+      </div>
+      <div class="note-badge">🌟 50 dan boshlab ixtiyoriy miqdor</div>
+      <div class="buy-action"><a href="https://t.me/rizo_service" class="contact-link"><i class="fab fa-telegram"></i> Stars olish</a></div>
+    </div>
+    <!-- Steam Wallet -->
+    <div class="game-card" id="steam">
+      <div class="card-header"><div class="game-icon icon-steam"><i class="fab fa-steam"></i></div><div><div class="game-title">Steam Wallet</div><div class="game-sub">USD · username</div></div></div>
+      <div class="price-list">
+        <div class="price-item"><span class="item-name">$5</span><span class="item-value">65 000 UZS</span></div>
+        <div class="price-item"><span class="item-name">$10</span><span class="item-value">125 000 UZS</span></div>
+        <div class="price-item"><span class="item-name">$25</span><span class="item-value">310 000 UZS</span></div>
+        <div class="price-item"><span class="item-name">$50</span><span class="item-value">620 000 UZS</span></div>
+        <div class="price-item"><span class="item-name">$100</span><span class="item-value">1 210 000 UZS</span></div>
+      </div>
+      <div class="note-badge">Xohlagan summa kelishiladi 😍</div>
+      <div class="buy-action"><a href="https://t.me/rizo_service" class="contact-link"><i class="fab fa-telegram"></i> Steam buyurtma</a></div>
+    </div>
+    <!-- Telegram Premium -->
+    <div class="game-card" id="premium">
+      <div class="card-header"><div class="game-icon icon-premium"><i class="fas fa-crown"></i></div><div><div class="game-title">Telegram Premium</div><div class="game-sub">Akkaunt / Gift</div></div></div>
+      <div class="price-list">
+        <div class="price-item"><span class="item-name">1 oy (kirib)</span><span class="item-value">40 000 UZS</span></div>
+        <div class="price-item"><span class="item-name">12 oy (kirib)</span><span class="item-value">285 000 UZS</span></div>
+        <div class="price-item"><span class="item-name">3 oy Gift</span><span class="item-value">167 000 UZS</span></div>
+        <div class="price-item"><span class="item-name">6 oy Gift</span><span class="item-value">224 000 UZS</span></div>
+        <div class="price-item"><span class="item-name">12 oy Gift</span><span class="item-value">384 000 UZS</span></div>
+      </div>
+      <div class="buy-action"><a href="https://t.me/rizo_service" class="contact-link"><i class="fab fa-telegram"></i> Premium olish</a></div>
+    </div>
+    <!-- Mobile Legends -->
+    <div class="game-card" id="mlbb">
+      <div class="card-header"><div class="game-icon icon-mlbb"><i class="fas fa-dragon"></i></div><div><div class="game-title">Mobile Legends</div><div class="game-sub">Diamond · ID+Zone</div></div></div>
+      <div class="price-list">
+        <div class="price-item"><span class="item-name">86 💎</span><span class="item-value">18 000 UZS</span></div>
+        <div class="price-item"><span class="item-name">172 💎</span><span class="item-value">34 000 UZS</span></div>
+        <div class="price-item"><span class="item-name">257 💎</span><span class="item-value">50 000 UZS</span></div>
+        <div class="price-item"><span class="item-name">706 💎</span><span class="item-value">130 000 UZS</span></div>
+        <div class="price-item"><span class="item-name">2195 💎</span><span class="item-value">370 000 UZS</span></div>
+        <div class="price-item"><span class="item-name">3688 💎</span><span class="item-value">625 000 UZS</span></div>
+        <div class="price-item"><span class="item-name">5532 💎</span><span class="item-value">935 000 UZS</span></div>
+        <div class="price-item"><span class="item-name">9288 💎</span><span class="item-value">1 545 000 UZS</span></div>
+      </div>
+      <div class="gift-mini-row"><span class="gift-tag">Haftalik to'plam 13.5k</span><span class="gift-tag">Haftalik propusk 22.8k</span><span class="gift-tag">Oylik epik 57.3k</span><span class="gift-tag">Sumerechniy 115k</span></div>
+      <div class="buy-action"><a href="https://t.me/rizo_service" class="contact-link"><i class="fab fa-telegram"></i> Diamond olish</a></div>
+    </div>
+    <!-- NFT · Gifts · Emoji -->
+    <div class="game-card" id="gifts">
+      <div class="card-header"><div class="game-icon icon-gifts"><i class="fas fa-palette"></i></div><div><div class="game-title">NFT · Gifts · Emoji</div><div class="game-sub">Telegram eksklyuziv</div></div></div>
+      <div class="note-badge"><i class="fas fa-tag"></i> NFT sovg'alar, giftlar narxi kelishiladi</div>
+      <div class="price-list">
+        <div class="price-item"><span class="item-name">Telegram Gifts</span><span class="item-value">4 000 - 22 000 UZS</span></div>
+        <div class="price-item"><span class="item-name">Premium Emoji / Stiker</span><span class="item-value">4 000 UZS</span></div>
+        <div class="price-item"><span class="item-name">Matnli belgi yasash</span><span class="item-value">4 000 UZS</span></div>
+      </div>
+      <div class="gift-mini-row"><span class="gift-tag">NFT narxi so'raladi</span><span class="gift-tag">Anonim gift</span></div>
+      <div class="buy-action"><a href="https://t.me/rizo_service" class="contact-link"><i class="fab fa-telegram"></i> @rizo_service ga yozish</a></div>
+    </div>
+    <!-- Cybershoke -->
+    <div class="game-card" id="cyber">
+      <div class="card-header"><div class="game-icon icon-cyber"><i class="fas fa-crosshairs"></i></div><div><div class="game-title">Cybershoke</div><div class="game-sub">LITE · PREMIUM (CS2)</div></div></div>
+      <div class="price-list">
+        <div class="price-item"><span class="item-name">LITE 1 oy</span><span class="item-value">39 000 UZS</span></div>
+        <div class="price-item"><span class="item-name">LITE 3 oy</span><span class="item-value">110 000 UZS</span></div>
+        <div class="price-item"><span class="item-name">LITE 6 oy</span><span class="item-value">165 000 UZS</span></div>
+        <div class="price-item"><span class="item-name">LITE 12 oy</span><span class="item-value">305 000 UZS</span></div>
+        <div class="price-item"><span class="item-name">PREMIUM 1 oy</span><span class="item-value">95 000 UZS</span></div>
+        <div class="price-item"><span class="item-name">PREMIUM 3 oy</span><span class="item-value">260 000 UZS</span></div>
+        <div class="price-item"><span class="item-name">PREMIUM 6 oy</span><span class="item-value">470 000 UZS</span></div>
+        <div class="price-item"><span class="item-name">PREMIUM 12 oy</span><span class="item-value">850 000 UZS</span></div>
+      </div>
+      <div class="note-badge">Friend List orqali sovg'a · Steam link</div>
+      <div class="buy-action"><a href="https://t.me/rizo_service" class="contact-link"><i class="fab fa-telegram"></i> Obuna olish</a></div>
+    </div>
+  </div>
+  <div class="payment-footer">
+    <div class="payment-item"><div class="payment-icon"><svg viewBox="0 0 100 60"><rect width="100" height="60" rx="8" fill="#1B4A8E"/><text x="12" y="42" font-family="Arial" font-weight="bold" font-size="22" fill="white">UzCard</text><circle cx="72" cy="30" r="16" fill="#00A3E0"/><circle cx="72" cy="30" r="12" fill="#1B4A8E"/><path d="M68 22 L76 38 M76 22 L68 38" stroke="white" stroke-width="2"/></svg></div><span>UzCard</span></div>
+    <div class="payment-item"><div class="payment-icon"><svg viewBox="0 0 100 60"><rect width="100" height="60" rx="8" fill="#009640"/><text x="16" y="42" font-family="Arial" font-weight="bold" font-size="24" fill="white">HUMO</text><path d="M60 18 L70 30 L60 42" stroke="white" stroke-width="3" fill="none"/><path d="M70 18 L80 30 L70 42" stroke="white" stroke-width="3" fill="none"/></svg></div><span>HUMO</span></div>
+    <div class="payment-item"><div class="payment-icon"><svg viewBox="0 0 100 60"><rect width="100" height="60" rx="8" fill="#1A1F71"/><text x="18" y="43" font-family="Arial" font-weight="bold" font-size="26" fill="white">VISA</text></svg></div><span>VISA</span></div>
+    <div class="payment-item"><div class="payment-icon"><svg viewBox="0 0 100 60"><rect width="100" height="60" rx="8" fill="#000000"/><circle cx="38" cy="30" r="18" fill="#EB001B"/><circle cx="62" cy="30" r="18" fill="#F79E1B"/><path d="M50 20 C44 24 42 30 50 40 C58 30 56 24 50 20Z" fill="#FF5F00"/></svg></div><span>MasterCard</span></div>
+  </div>
+  <div class="store-slogan">✦ Everything you need can be found in this store ✦</div>
+  <div class="footer-note">
+    <i class="fas fa-headset"></i> Har bir tugma <strong>@rizo_service</strong> bilan bog'lanadi — 
+    <a href="https://t.me/rizo_service" target="_blank"><i class="fab fa-telegram"></i> tezkor aloqa</a> · Rizo SERVICE
+  </div>
+</div>
+<script>
+  document.querySelectorAll('.cat-chip').forEach(chip => {
+    chip.addEventListener('click', function(e) {
+      const href = this.getAttribute('href');
+      if (href && href.startsWith('#')) {
+        e.preventDefault();
+        const target = document.querySelector(href);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
